@@ -1,7 +1,5 @@
 <div align="center">
 
-[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95%20Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logoColor=black)](https://buymeacoffee.com/axmatov)
-
 <img src="docs/banner.png" alt="tg-export-extension — выгрузка из Telegram Web" width="100%">
 
 <br>
