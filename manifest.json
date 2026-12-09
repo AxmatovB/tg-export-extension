@@ -1,0 +1,43 @@
+{
+ "manifest_version": 3,
+ "name": "TG Export (каналы, группы, топики)",
+ "version": "1.4",
+ "description": "Сканирование и экспорт Telegram Web: каналы, группы и группы с топиками. ZIP/JSON.",
+ "icons": {
+  "16": "icon16.png",
+  "32": "icon32.png",
+  "48": "icon48.png",
+  "128": "icon128.png"
+ },
+ "action": {
+  "default_title": "TG Export: показать/скрыть панель",
+  "default_icon": {
+   "16": "icon16.png",
+   "32": "icon32.png",
+   "48": "icon48.png"
+  }
+ },
+ "background": {
+  "service_worker": "background.js"
+ },
+ "permissions": [
+  "scripting"
+ ],
+ "host_permissions": [
+  "https://web.telegram.org/*"
+ ],
+ "content_scripts": [
+  {
+   "matches": [
+    "https://web.telegram.org/*"
+   ],
+   "js": [
+    "zip.js",
+    "content.js"
+   ],
+   "run_at": "document_idle",
+   "world": "MAIN"
+  }
+ ],
+ "minimum_chrome_version": "111"
+}
