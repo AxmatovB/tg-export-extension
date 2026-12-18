@@ -7,6 +7,11 @@ const map=new Map();
 window.__tgxExt={S,map};
 
 // ---------- hooks ----------
+// Telegram Web сам запускает аудио (play) и скачивание файлов (клик по <a download>).
+// Пока задан S.capAudio, расширение узнаёт, какой аудио-элемент запустился
+// (воспроизведение при этом идёт как обычно). Пока задан S.capFile, клик по
+// ссылке скачивания не сохраняет файл в «Загрузки», а отдаёт ссылку расширению.
+// В остальное время оба метода работают как обычно.
 const _play=HTMLMediaElement.prototype.play;
 HTMLMediaElement.prototype.play=function(){if(S.capAudio)S.capAudio(this);return _play.apply(this,arguments)};
 const _aclick=HTMLAnchorElement.prototype.click;
