@@ -1,3 +1,7 @@
+// Минимальный сборщик ZIP без сжатия (метод STORE) и без зависимостей.
+// Используется content.js через window.__tgxZip(entries), где entries — массив
+// { name: 'путь/в/архиве', data: Uint8Array }. Имена пишутся в UTF-8 (флаг 0x0800).
+// Ограничения формата без ZIP64: архив до 4 ГБ и не больше 65 535 файлов.
 (()=>{
 const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}
 const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
