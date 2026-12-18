@@ -1,0 +1,27 @@
+name: Предложить идею
+description: Новая возможность или улучшение расширения
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу это решает
+      description: Что сейчас неудобно или невозможно сделать.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Как это могло бы работать
+      description: Например, новая кнопка в панели, новое поле в messages.json или другой формат выгрузки.
+    validations:
+      required: true
+  - type: dropdown
+    id: chat
+    attributes:
+      label: Для какого типа чата
+      multiple: true
+      options:
+        - Канал
+        - Обычная группа
+        - Группа с топиками
