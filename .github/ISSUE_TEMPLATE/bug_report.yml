@@ -1,0 +1,54 @@
+name: Сообщить об ошибке
+description: Что-то работает не так при сканировании, экспорте или выборе блоков
+labels: [bug]
+body:
+  - type: input
+    id: chrome
+    attributes:
+      label: Версия Chrome
+      description: "chrome://settings/help"
+      placeholder: "например, 131.0"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Версия расширения
+      description: "Поле version в manifest.json или на chrome://extensions"
+      placeholder: "1.4"
+    validations:
+      required: true
+  - type: dropdown
+    id: chat
+    attributes:
+      label: Тип чата
+      options:
+        - Канал
+        - Обычная группа
+        - Группа с топиками
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: Что вы запускали
+      options:
+        - Сканировать
+        - Экспорт
+        - Выбор блоков
+        - Скачать JSON
+        - Другое
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Что произошло
+      description: Что вы делали, что ожидали и что получилось. Если есть report.json из ZIP, приложите его.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Скриншот панели
+      description: Необязательно. Закройте личные сообщения и имена, если они видны.
