@@ -119,14 +119,14 @@ telegram_<чат>_<первый id>-<последний id>.zip
     │   ├── text.txt
     │   ├── links.txt        ссылки из сообщения (если есть)
     │   └── photo_1.jpg
-    ├── 155/                 альбом: каждое фото отдельно
-    │   ├── text.txt
-    │   ├── photo_1.jpg
-    │   ├── photo_2.jpg
-    │   └── photo_3.jpg
     ├── 152/video_1.mp4
     ├── 153/audio_1_<название>.mp3
-    └── 154/file_1_<имя файла>
+    ├── 154/file_1_<имя файла>
+    └── 155/                 альбом: каждое фото отдельно
+        ├── text.txt
+        ├── photo_1.jpg
+        ├── photo_2.jpg
+        └── photo_3.jpg
 ```
 
 Пример `days_and_ids.json`: `meta` содержит `first_id`, `last_id`, `first_date`, `last_date`, `present_id_ranges` и `missing_id_ranges`, а `days` — список дней с `ids` каждого.
