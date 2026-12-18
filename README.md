@@ -118,6 +118,14 @@ telegram_<чат>_<первый id>-<последний id>.zip
 
 Пример `days_and_ids.json`: `meta` содержит `first_id`, `last_id`, `first_date`, `last_date`, `present_id_ranges` и `missing_id_ranges`, а `days` — список дней с `ids` каждого.
 
+### Поля `messages.json`
+
+`messages.json` (и файл кнопки **Скачать JSON**) состоит из трёх частей:
+
+- `meta` — сводка: `chat` (название чата), `url_hash`, `total_messages`, `first_id`, `last_id`, `first_date`, `last_date`, `days_covered`, `present_id_ranges`, `missing_id_ranges`, `complete_to_start` (`true`, если выгрузка дошла до первого сообщения) и `exported_at` (время выгрузки, ISO 8601).
+- `days` — по каждому дню: `date`, `first_id`, `last_id`, `count` и `ids`.
+- `messages` — по каждому сообщению: `id`, `type` (`message` или `service` — служебное сообщение), `date`, `time`, `time_title` (полная дата из подсказки Telegram), `sender`, `text`, `links`, `has` (какие вложения есть в сообщении: `photo`, `video`, `audio`, `file`) и `saved_files` (имена реально скачанных файлов).
+
 ---
 
 ## Ограничения
